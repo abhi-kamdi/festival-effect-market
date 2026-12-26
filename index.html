@@ -71,6 +71,27 @@ footer{max-width:1100px;margin:auto;padding:25px 22px 45px;
 .close{float:right;font-size:20px;padding:5px 11px}
 .dialog p{color:#aab7c8;line-height:1.7;font-size:13px}
 
+
+.overview-wrap{max-width:1100px;margin:10px auto 24px;padding:0 22px}
+.overview-box{background:#111925;border:1px solid #243044;border-radius:16px;padding:22px}
+.overview-title{font-size:18px;font-weight:800;margin:0 0 5px}
+.overview-sub{font-size:12px;color:#8996a9;margin:0 0 22px}
+.overview-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.overview-panel{background:#0b1422;border:1px solid #26364b;border-radius:14px;padding:17px;min-height:245px}
+.overview-panel-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:26px;font-size:12px;font-weight:900}
+.overview-panel-head span{font-size:10px;font-weight:400;color:#8996a9;text-align:right}
+.bias-row{display:grid;grid-template-columns:100px 1fr 25px;gap:12px;align-items:center;margin:22px 0}
+.bias-label{font-size:11px;color:#8996a9}
+.bias-track,.coverage-track{height:28px;border-radius:7px;background:#1b2a40;overflow:hidden}
+.bias-fill{height:100%;border-radius:7px}
+.bias-value{font-size:11px;color:#8996a9}
+.coverage-row{display:grid;grid-template-columns:62px 1fr 48px;gap:12px;align-items:center;margin:20px 0}
+.coverage-year,.coverage-value{font-size:11px;color:#aab7c8}
+.coverage-value{font-weight:800;text-align:right}
+.coverage-track{height:11px;border-radius:10px}
+.coverage-fill{height:100%;background:#79a7ff;border-radius:10px}
+.overview-note{font-size:11px;color:#8996a9;line-height:1.6;margin:18px 0 0}
+@media(max-width:700px){.overview-grid{grid-template-columns:1fr}.overview-wrap{padding:0 15px}.overview-panel{min-height:unset}.bias-row{grid-template-columns:82px 1fr 20px;gap:8px}}
 .study-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:20px}
 .study-panel{background:#0b1422;border:1px solid #26364b;border-radius:14px;padding:16px;min-width:0}
 .study-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
@@ -99,6 +120,29 @@ footer{max-width:1100px;margin:auto;padding:25px 22px 45px;
   <div class="stat"><strong class="observing">3</strong><span>OBSERVING</span></div>
  </section>
 </header>
+<section class="overview-wrap" aria-label="Market study overview">
+ <div class="overview-box">
+  <h2 class="overview-title">Market study overview</h2>
+  <p class="overview-sub">Quick view of the current festival-bias classification. Click any festival card to inspect its event window.</p>
+  <div class="overview-grid">
+   <div class="overview-panel">
+    <div class="overview-panel-head">FESTIVAL BIAS DISTRIBUTION <span>Count by classification</span></div>
+    <div class="bias-row"><span class="bias-label">Bearish</span><div class="bias-track"><div class="bias-fill" style="width:100%;background:#ff6b8b"></div></div><span class="bias-value">11</span></div>
+    <div class="bias-row"><span class="bias-label">Bullish</span><div class="bias-track"><div class="bias-fill" style="width:54.55%;background:#39d69b"></div></div><span class="bias-value">6</span></div>
+    <div class="bias-row"><span class="bias-label">Observing</span><div class="bias-track"><div class="bias-fill" style="width:27.27%;background:#f5bd62"></div></div><span class="bias-value">3</span></div>
+   </div>
+   <div class="overview-panel">
+    <div class="overview-panel-head">STUDY COVERAGE <span>Available calendar years</span></div>
+    <div class="coverage-row"><span class="coverage-year">2023</span><div class="coverage-track"><div class="coverage-fill" style="width:70%"></div></div><span class="coverage-value">14/20</span></div>
+    <div class="coverage-row"><span class="coverage-year">2024</span><div class="coverage-track"><div class="coverage-fill" style="width:90%"></div></div><span class="coverage-value">18/20</span></div>
+    <div class="coverage-row"><span class="coverage-year">2025</span><div class="coverage-track"><div class="coverage-fill" style="width:90%"></div></div><span class="coverage-value">18/20</span></div>
+    <div class="coverage-row"><span class="coverage-year">2026</span><div class="coverage-track"><div class="coverage-fill" style="width:55%"></div></div><span class="coverage-value">11/20</span></div>
+   </div>
+  </div>
+  <p class="overview-note">Classification and festival dates reproduce the reference study's summary. The chart panel is a dashboard visualization; it does not imply measured NIFTY returns.</p>
+ </div>
+</section>
+
 <main>
  <div class="filters">
   <button class="active" data-filter="ALL">ALL</button>
