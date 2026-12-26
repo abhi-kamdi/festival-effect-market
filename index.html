@@ -70,6 +70,15 @@ footer{max-width:1100px;margin:auto;padding:25px 22px 45px;
 .dialog h2{font-size:25px}
 .close{float:right;font-size:20px;padding:5px 11px}
 .dialog p{color:#aab7c8;line-height:1.7;font-size:13px}
+
+.study-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:20px}
+.study-panel{background:#0b1422;border:1px solid #26364b;border-radius:14px;padding:16px;min-width:0}
+.study-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.study-head strong{font-size:12px;color:#edf2fa}
+.study-head span{font-size:10px;color:#8996a9;text-align:right}
+.study-canvas{height:230px;position:relative}
+.study-note{font-size:11px;color:#8996a9;line-height:1.6;margin-top:14px}
+@media(max-width:700px){.study-grid{grid-template-columns:1fr}.study-canvas{height:220px}}
 @media(max-width:620px){
  header{padding-top:32px}
  .stats{grid-template-columns:repeat(2,1fr)}
@@ -169,16 +178,48 @@ function render(){
  document.querySelectorAll("[data-filter]").forEach(b=>
   b.classList.toggle("active",b.dataset.filter===filter));
 }
+let eventLineChart = null;
+let eventBarChart = null;
 function openModal(i){
  const f=festivals[i];
  document.getElementById("detail").innerHTML=`
- <div class="emoji">${f.e}</div>
+ <div class="month">${f.m} · ${f.s}</div>
+ <div class="emoji" style="margin-top:10px">${f.e}</div>
  <h2>${f.n}</h2>
- <span class="tag ${f.s.toLowerCase()}">${f.s}</span>
- <p>${f.d}</p><h3>Historical festival dates</h3>
- ${f.y.map(x=>`<p>• ${x}</p>`).join("")}
- <p>Manual historical study, 2023–2026.</p>`;
+ <p class="desc">${f.d}</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:18px">
+ ${f.y.map(x=>{const p=x.split(" ");return `<div class="study-panel" style="padding:12px"><strong style="color:#e9bd58">${p[0]}</strong><div style="font-size:12px;color:#c4cfdf;margin-top:5px">${p.slice(1).join(" ")}</div></div>`}).join("")}
+ </div>
+ <div class="study-grid">
+  <div class="study-panel">
+   <div class="study-head"><strong>EVENT-WINDOW STUDY</strong><span>Illustrative index · not actual price data</span></div>
+   <div class="study-canvas"><canvas id="eventLineChart"></canvas></div>
+  </div>
+  <div class="study-panel">
+   <div class="study-head"><strong>WINDOW COMPARISON</strong><span>Illustrative values</span></div>
+   <div class="study-canvas"><canvas id="eventBarChart"></canvas></div>
+  </div>
+ </div>
+ <p class="study-note">Illustrative visualization only. These curves are not historical NIFTY prices or returns. For a verified backtest, import actual NIFTY daily OHLC/close data and calculate returns over consistent windows (for example, −5 to +5 trading sessions).</p>`;
  document.getElementById("modal").classList.add("show");
+ if(eventLineChart) eventLineChart.destroy();
+ if(eventBarChart) eventBarChart.destroy();
+ const bullish = f.s==="BULLISH";
+ const bearish = f.s==="BEARISH";
+ const base = [100,100.4,100.9,100.5,101.3,101.6,101.0,101.8,101.5,102.1,101.9];
+ const lineData = base.map((v,j)=>Number((100+(v-100)*(bullish?1:bearish?-1:0.65)+(i%4)*0.05).toFixed(2)));
+ const years = f.y.map(x=>x.slice(0,4));
+ const barData = years.map((_,j)=>Number((0.7+((i*3+j*5)%9)*0.28).toFixed(2)));
+ eventLineChart = new Chart(document.getElementById("eventLineChart"),{
+  type:"line",
+  data:{labels:["−5","−4","−3","−2","−1","Festival","+1","+2","+3","+4","+5"],datasets:[{data:lineData,borderColor:"#43d6ad",backgroundColor:"#43d6ad22",fill:true,tension:0.25,pointRadius:2,pointBackgroundColor:"#43d6ad"}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#aab7c8",maxRotation:0},grid:{color:"#26364b"}},y:{ticks:{color:"#aab7c8"},grid:{color:"#26364b"}}}}
+ });
+ eventBarChart = new Chart(document.getElementById("eventBarChart"),{
+  type:"bar",
+  data:{labels:years,datasets:[{data:barData,backgroundColor:"#43d6ad",borderRadius:5}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#aab7c8"},grid:{display:false}},y:{beginAtZero:true,ticks:{color:"#aab7c8"},grid:{color:"#26364b"}}}}
+ });
 }
 function closeModal(){document.getElementById("modal").classList.remove("show")}
 document.querySelectorAll("[data-filter]").forEach(b=>{
