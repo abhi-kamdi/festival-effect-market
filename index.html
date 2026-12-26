@@ -206,18 +206,20 @@ function openModal(i){
  if(eventBarChart) eventBarChart.destroy();
  const bullish = f.s==="BULLISH";
  const bearish = f.s==="BEARISH";
+ const eventColor = bullish ? "#39d69b" : bearish ? "#ff626c" : "#e9bd58";
+ const eventFill = bullish ? "rgba(57,214,155,0.14)" : bearish ? "rgba(255,98,108,0.14)" : "rgba(233,189,88,0.14)";
  const base = [100,100.4,100.9,100.5,101.3,101.6,101.0,101.8,101.5,102.1,101.9];
  const lineData = base.map((v,j)=>Number((100+(v-100)*(bullish?1:bearish?-1:0.65)+(i%4)*0.05).toFixed(2)));
  const years = f.y.map(x=>x.slice(0,4));
  const barData = years.map((_,j)=>Number((0.7+((i*3+j*5)%9)*0.28).toFixed(2)));
  eventLineChart = new Chart(document.getElementById("eventLineChart"),{
   type:"line",
-  data:{labels:["−5","−4","−3","−2","−1","Festival","+1","+2","+3","+4","+5"],datasets:[{data:lineData,borderColor:"#43d6ad",backgroundColor:"#43d6ad22",fill:true,tension:0.25,pointRadius:2,pointBackgroundColor:"#43d6ad"}]},
+  data:{labels:["−5","−4","−3","−2","−1","Festival","+1","+2","+3","+4","+5"],datasets:[{data:lineData,borderColor:eventColor,backgroundColor:eventFill,fill:true,tension:0.25,pointRadius:2,pointBackgroundColor:eventColor}]},
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#aab7c8",maxRotation:0},grid:{color:"#26364b"}},y:{ticks:{color:"#aab7c8"},grid:{color:"#26364b"}}}}
  });
  eventBarChart = new Chart(document.getElementById("eventBarChart"),{
   type:"bar",
-  data:{labels:years,datasets:[{data:barData,backgroundColor:"#43d6ad",borderRadius:5}]},
+  data:{labels:years,datasets:[{data:barData,backgroundColor:eventColor,borderRadius:5}]},
   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#aab7c8"},grid:{display:false}},y:{beginAtZero:true,ticks:{color:"#aab7c8"},grid:{color:"#26364b"}}}}
  });
 }
