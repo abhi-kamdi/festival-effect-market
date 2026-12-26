@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival Effect — Nifty × Indian Festivals</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#090d14; --panel:#111925; --line:#243044;
+  --muted:#8996a9; --text:#edf2fa;
+  --red:#ff626c; --green:#39d69b; --yellow:#e9bd58;
+}
+*{box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+header {
+  max-width:1100px;margin:auto;padding:48px 22px 25px;
+}
+.eyebrow {color:#e9bd58;font-size:12px;letter-spacing:3px;font-weight:800}
+h1 {font-size:clamp(30px,6vw,54px);margin:12px 0 5px;letter-spacing:-2px}
+.subtitle {color:var(--muted);font-size:14px}
+.stats {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.stat,.card {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;
+}
+.stat{padding:17px}
+.stat strong{display:block;font-size:27px}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:1px}
+main{max-width:1100px;margin:auto;padding:10px 22px 60px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 24px}
+button {
+  cursor:pointer;color:var(--text);background:#151e2b;
+  border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;font-weight:700;font-size:12px;
+}
+button:hover,button.active{background:#29384c;border-color:#7486a0}
+button.active{color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:25px}
+.nav button{padding:8px 11px;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{padding:19px;transition:.2s;cursor:pointer}
+.card:hover{border-color:#63758d;transform:translateY(-2px)}
+.cardtop{display:flex;justify-content:space-between;align-items:center}
+.emoji{font-size:27px}
+.month{font-size:10px;letter-spacing:2px;color:var(--muted)}
+h2{font-size:19px;margin:13px 0 5px}
+.desc{font-size:13px;color:var(--muted);margin:0 0 17px}
+.tag{font-size:10px;font-weight:900;letter-spacing:1px}
+.bearish{color:var(--red)}
+.bullish{color:var(--green)}
+.observing{color:var(--yellow)}
+.dates{border-top:1px solid var(--line);padding-top:13px;
+ display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.date{background:#1b2635;border-radius:5px;padding:6px 8px;
+ font-size:11px;color:#c4cfdf}
+footer{max-width:1100px;margin:auto;padding:25px 22px 45px;
+ border-top:1px solid var(--line);font-size:11px;
+ line-height:1.8;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#000c;
+ z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.dialog{background:#131e2c;border:1px solid #34445b;
+ border-radius:16px;padding:25px;max-width:490px;width:100%;
+ max-height:85vh;overflow:auto}
+.dialog h2{font-size:25px}
+.close{float:right;font-size:20px;padding:5px 11px}
+.dialog p{color:#aab7c8;line-height:1.7;font-size:13px}
+@media(max-width:620px){
+ header{padding-top:32px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ main{padding-left:15px;padding-right:15px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">MARKET SEASONALITY STUDY</div>
+ <h1>FESTIVAL EFFECT</h1>
+ <div class="subtitle">Nifty × Indian Festivals · Manual Backtest · 2023–2026</div>
+ <section class="stats">
+  <div class="stat"><strong>61</strong><span>CHART STUDIES</span></div>
+  <div class="stat"><strong class="bearish">11</strong><span>BEARISH</span></div>
+  <div class="stat"><strong class="bullish">6</strong><span>BULLISH</span></div>
+  <div class="stat"><strong class="observing">3</strong><span>OBSERVING</span></div>
+ </section>
+</header>
+<main>
+ <div class="filters">
+  <button class="active" data-filter="ALL">ALL</button>
+  <button data-filter="BEARISH">BEARISH</button>
+  <button data-filter="BULLISH">BULLISH</button>
+  <button data-filter="OBSERVING">OBSERVING</button>
+ </div>
+ <div class="nav" id="nav"></div>
+ <section class="grid" id="cards"></section>
+</main>
+<footer>
+ EDUCATIONAL STUDY ONLY. Sample size: 3–4 years per festival — small sample,
+ patterns can and do fail (see Dussehra 2024). Festival dates follow the
+ lunar calendar and often coincide with expiry weeks, budget season and
+ FII flow cycles, which may explain part of the move.
+ This is not investment advice and not a trading signal. Do your own research.
+ <br>TRADE WITH PAVAN
+</footer>
+<div class="modal" id="modal">
+ <div class="dialog">
+  <button class="close" onclick="closeModal()">✕</button>
+  <div id="detail"></div>
+ </div>
+</div>
+<script>
+const festivals = [
+{e:"🪁",m:"JAN",n:"Makar Sankranti",d:"Pongal week weakness",s:"BEARISH",y:["2023 Jan 14–15","2025 Jan 14","2026 Jan 14"]},
+{e:"🔱",m:"FEB–MAR",n:"Mahashivratri",d:"Pre-holiday selling pressure",s:"BEARISH",y:["2023 Feb 18","2024 Mar 8","2025 Feb 26","2026 Feb 15"]},
+{e:"🎨",m:"MAR",n:"Holi",d:"Festival of colours, chart in red",s:"BEARISH",y:["2023 Mar 8","2024 Mar 25","2025 Mar 14","2026 Mar 4"]},
+{e:"🌙",m:"MAR–APR",n:"Eid-ul-Fitr",d:"Post-Ramzan dip",s:"BEARISH",y:["2023 Apr 22","2024 Apr 11","2025 Mar 31","2026 Mar 20"]},
+{e:"🏹",m:"MAR–APR",n:"Ram Navami",d:"Big gap-down pattern",s:"BEARISH",y:["2024 Apr 17","2025 Apr 6","2026 Mar 26"]},
+{e:"☸️",m:"MAR–APR",n:"Mahavir Jayanti",d:"Super bullish — strongest signal",s:"BULLISH",y:["2023 Apr 4","2024 Apr 21","2025 Apr 10","2026 Mar 31"]},
+{e:"✝️",m:"MAR–APR",n:"Good Friday",d:"Bullish rally, all 4 years",s:"BULLISH",y:["2023 Apr 7","2024 Mar 29","2025 Apr 18","2026 Apr 3"]},
+{e:"🪙",m:"APR–MAY",n:"Akshaya Tritiya",d:"Gold-buying day — verdict pending",s:"OBSERVING",y:["2024 May 10","2025 Apr 30","2026 Apr 19"]},
+{e:"🧘",m:"MAY",n:"Buddha Purnima",d:"Full-moon strength",s:"BULLISH",y:["2023 May 5","2024 May 23","2025 May 12","2026 May 1"]},
+{e:"🌳",m:"JUN",n:"Vat Purnima",d:"Jyeshtha full moon fade",s:"BEARISH",y:["2023 Jun 3","2024 Jun 21","2026 Jun 29"]},
+{e:"🕌",m:"JUN–JUL",n:"Muharram",d:"Bearish, most years",s:"BEARISH",y:["2023 Jul 29","2024 Jul 17","2025 Jul 7","2026 Jun 26"]},
+{e:"🪢",m:"AUG",n:"Raksha Bandhan",d:"Shravan Purnima weakness",s:"BEARISH",y:["2023 Aug 30–31","2024 Aug 19","2025 Aug 9"]},
+{e:"🦚",m:"AUG–SEP",n:"Janmashtami",d:"Krishna's day, bulls dance",s:"BULLISH",y:["2023 Sep 6–7","2024 Aug 26","2025 Aug 15–16"]},
+{e:"🛶",m:"AUG–SEP",n:"Onam",d:"One year of data — observing",s:"OBSERVING",y:["2025 Sep 5"]},
+{e:"🐘",m:"AUG–SEP",n:"Ganesh Chaturthi",d:"Visarjan for longs",s:"BEARISH",y:["2023 Sep 19","2024 Sep 7","2025 Aug 27"]},
+{e:"🌙",m:"SEP",n:"Eid-e-Milad",d:"September soft patch",s:"BEARISH",y:["2023 Sep 28","2024 Sep 16","2025 Sep 5"]},
+{e:"🔥",m:"SEP–OCT",n:"Navratri",d:"Nine nights, bearish bias",s:"BEARISH",y:["2024 Oct 3","2025 Sep 22"]},
+{e:"🏹",m:"OCT",n:"Dussehra",d:"Bullish · 2024 failed",s:"BULLISH",y:["2023 Oct 24","2024 Oct 12 (FAILED)","2025 Oct 2"]},
+{e:"🪔",m:"OCT–NOV",n:"Diwali & After",d:"Post-Diwali rally — the big one",s:"BULLISH",y:["2023 Nov 12","2024 Oct 31–Nov 1","2024 rally Post-Diwali","2025 Oct 20–21"]},
+{e:"🌅",m:"OCT–NOV",n:"Chhath Puja",d:"Two years in — observing",s:"OBSERVING",y:["2024 Nov 7","2025 Oct 27–28"]}
+];
+let filter="ALL";
+const cards=document.getElementById("cards");
+const nav=document.getElementById("nav");
+
+function render(){
+ cards.innerHTML="";
+ festivals.forEach((f,i)=>{
+  if(filter!=="ALL"&&filter!==f.s)return;
+  const el=document.createElement("article");
+  el.className="card";
+  el.innerHTML=`
+   <div class="cardtop"><span class="emoji">${f.e}</span>
+   <span class="month">${f.m}</span></div>
+   <h2>${f.n}</h2><p class="desc">${f.d}</p>
+   <span class="tag ${f.s.toLowerCase()}">${f.s}</span>
+   <div class="dates">${f.y.map(x=>`<span class="date">${x}</span>`).join("")}</div>`;
+  el.onclick=()=>openModal(i);
+  cards.appendChild(el);
+ });
+ document.querySelectorAll("[data-filter]").forEach(b=>
+  b.classList.toggle("active",b.dataset.filter===filter));
+}
+function openModal(i){
+ const f=festivals[i];
+ document.getElementById("detail").innerHTML=`
+ <div class="emoji">${f.e}</div>
+ <h2>${f.n}</h2>
+ <span class="tag ${f.s.toLowerCase()}">${f.s}</span>
+ <p>${f.d}</p><h3>Historical festival dates</h3>
+ ${f.y.map(x=>`<p>• ${x}</p>`).join("")}
+ <p>Manual historical study, 2023–2026.</p>`;
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.querySelectorAll("[data-filter]").forEach(b=>{
+ b.onclick=()=>{filter=b.dataset.filter;render()};
+});
+festivals.forEach((f,i)=>{
+ const b=document.createElement("button");
+ b.textContent=f.e+f.n;
+ b.onclick=()=>document.getElementById("card-"+i)?.scrollIntoView({behavior:"smooth"});
+ nav.appendChild(b);
+});
+document.getElementById("modal").onclick=e=>{
+ if(e.target.id==="modal")closeModal();
+};
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+render();
+</script>
+</body>
+</html>
