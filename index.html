@@ -123,6 +123,7 @@ footer{max-width:1100px;margin:auto;padding:25px 22px 45px;
   <div id="detail"></div>
  </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 const festivals = [
 {e:"🪁",m:"JAN",n:"Makar Sankranti",d:"Pongal week weakness",s:"BEARISH",y:["2023 Jan 14–15","2025 Jan 14","2026 Jan 14"]},
@@ -196,6 +197,50 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeModal();
 });
 render();
+
+// These charts summarize the manual festival labels above, not NIFTY returns.
+const counts = festivals.reduce((a, f) => {
+  a[f.s] = (a[f.s] || 0) + 1;
+  return a;
+}, {});
+const chartColors = { BEARISH: "#ff626c", BULLISH: "#39d69b", OBSERVING: "#e9bd58" };
+
+new Chart(document.getElementById("festivalChart"), {
+  type: "bar",
+  data: {
+    labels: festivals.map(f => f.n),
+    datasets: [{
+      label: "Listed festival dates",
+      data: festivals.map(f => f.y.length),
+      backgroundColor: festivals.map(f => chartColors[f.s]),
+      borderRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: "#edf2fa" } } },
+    scales: {
+      x: { ticks: { color: "#aab7c8", maxRotation: 55, minRotation: 35 }, grid: { color: "#243044" } },
+      y: { beginAtZero: true, ticks: { precision: 0, color: "#aab7c8" }, grid: { color: "#243044" } }
+    }
+  }
+});
+
+new Chart(document.getElementById("festivalPie"), {
+  type: "doughnut",
+  data: {
+    labels: Object.keys(counts),
+    datasets: [{
+      data: Object.values(counts),
+      backgroundColor: Object.keys(counts).map(k => chartColors[k]),
+      borderColor: "#111925", borderWidth: 3
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: "bottom", labels: { color: "#edf2fa", padding: 18 } } }
+  }
+});
 </script>
 </body>
 </html>
