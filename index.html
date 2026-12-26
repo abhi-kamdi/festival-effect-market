@@ -1,182 +1,38 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abhishek Festival Effect — Nifty × Indian Festivals</title>
-<style>
-:root {
-  color-scheme: dark;
-  --bg:#090d14; --panel:#111925; --line:#243044;
-  --muted:#8996a9; --text:#edf2fa;
-  --red:#ff626c; --green:#39d69b; --yellow:#e9bd58;
-}
-*{box-sizing:border-box}
-body {
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,system-ui,-apple-system,sans-serif;
-}
-header {
-  max-width:1100px;margin:auto;padding:48px 22px 25px;
-}
-.eyebrow {color:#e9bd58;font-size:12px;letter-spacing:3px;font-weight:800}
-h1 {font-size:clamp(30px,6vw,54px);margin:12px 0 5px;letter-spacing:-2px}
-.subtitle {color:var(--muted);font-size:14px}
-.stats {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.stat,.card {
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;
-}
-.stat{padding:17px}
-.stat strong{display:block;font-size:27px}
-.stat span{font-size:11px;color:var(--muted);letter-spacing:1px}
-main{max-width:1100px;margin:auto;padding:10px 22px 60px}
-.filters{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 24px}
-button {
-  cursor:pointer;color:var(--text);background:#151e2b;
-  border:1px solid var(--line);border-radius:8px;
-  padding:10px 16px;font-weight:700;font-size:12px;
-}
-button:hover,button.active{background:#29384c;border-color:#7486a0}
-button.active{color:#fff}
-.nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:25px}
-.nav button{padding:8px 11px;font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{padding:19px;transition:.2s;cursor:pointer}
-.card:hover{border-color:#63758d;transform:translateY(-2px)}
-.cardtop{display:flex;justify-content:space-between;align-items:center}
-.emoji{font-size:27px}
-.month{font-size:10px;letter-spacing:2px;color:var(--muted)}
-h2{font-size:19px;margin:13px 0 5px}
-.desc{font-size:13px;color:var(--muted);margin:0 0 17px}
-.tag{font-size:10px;font-weight:900;letter-spacing:1px}
-.bearish{color:var(--red)}
-.bullish{color:var(--green)}
-.observing{color:var(--yellow)}
-.dates{border-top:1px solid var(--line);padding-top:13px;
- display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.date{background:#1b2635;border-radius:5px;padding:6px 8px;
- font-size:11px;color:#c4cfdf}
-footer{max-width:1100px;margin:auto;padding:25px 22px 45px;
- border-top:1px solid var(--line);font-size:11px;
- line-height:1.8;color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:#000c;
- z-index:5;align-items:center;justify-content:center;padding:18px}
-.modal.show{display:flex}
-.dialog{background:#131e2c;border:1px solid #34445b;
- border-radius:16px;padding:25px;max-width:490px;width:100%;
- max-height:85vh;overflow:auto}
-.dialog h2{font-size:25px}
-.close{float:right;font-size:20px;padding:5px 11px}
-.dialog p{color:#aab7c8;line-height:1.7;font-size:13px}
-
-
-.overview-wrap{max-width:1100px;margin:10px auto 24px;padding:0 22px}
-.overview-box{background:#111925;border:1px solid #243044;border-radius:16px;padding:22px}
-.overview-title{font-size:18px;font-weight:800;margin:0 0 5px}
-.overview-sub{font-size:12px;color:#8996a9;margin:0 0 22px}
-.overview-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
-.overview-panel{background:#0b1422;border:1px solid #26364b;border-radius:14px;padding:17px;min-height:245px}
-.overview-panel-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:26px;font-size:12px;font-weight:900}
-.overview-panel-head span{font-size:10px;font-weight:400;color:#8996a9;text-align:right}
-.bias-row{display:grid;grid-template-columns:100px 1fr 25px;gap:12px;align-items:center;margin:22px 0}
-.bias-label{font-size:11px;color:#8996a9}
-.bias-track,.coverage-track{height:28px;border-radius:7px;background:#1b2a40;overflow:hidden}
-.bias-fill{height:100%;border-radius:7px}
-.bias-value{font-size:11px;color:#8996a9}
-.coverage-row{display:grid;grid-template-columns:62px 1fr 48px;gap:12px;align-items:center;margin:20px 0}
-.coverage-year,.coverage-value{font-size:11px;color:#aab7c8}
-.coverage-value{font-weight:800;text-align:right}
-.coverage-track{height:11px;border-radius:10px}
-.coverage-fill{height:100%;background:#79a7ff;border-radius:10px}
-.overview-note{font-size:11px;color:#8996a9;line-height:1.6;margin:18px 0 0}
-@media(max-width:700px){.overview-grid{grid-template-columns:1fr}.overview-wrap{padding:0 15px}.overview-panel{min-height:unset}.bias-row{grid-template-columns:82px 1fr 20px;gap:8px}}
-.study-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:20px}
-.study-panel{background:#0b1422;border:1px solid #26364b;border-radius:14px;padding:16px;min-width:0}
-.study-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
-.study-head strong{font-size:12px;color:#edf2fa}
-.study-head span{font-size:10px;color:#8996a9;text-align:right}
-.study-canvas{height:230px;position:relative}
-.study-note{font-size:11px;color:#8996a9;line-height:1.6;margin-top:14px}
-@media(max-width:700px){.study-grid{grid-template-columns:1fr}.study-canvas{height:220px}}
-@media(max-width:620px){
- header{padding-top:32px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .grid{grid-template-columns:1fr}
- main{padding-left:15px;padding-right:15px}
-}
-</style>
-</head>
-<body>
-<header>
- <div class="eyebrow">ABHISHEK KAMDI · MARKET SEASONALITY STUDY</div>
- <h1>FESTIVAL EFFECT</h1>
- <div class="subtitle">Nifty × Indian Festivals · Manual Backtest · 2023–2026</div>
- <section class="stats">
-  <div class="stat"><strong>61</strong><span>CHART STUDIES</span></div>
-  <div class="stat"><strong class="bearish">11</strong><span>BEARISH</span></div>
-  <div class="stat"><strong class="bullish">6</strong><span>BULLISH</span></div>
-  <div class="stat"><strong class="observing">3</strong><span>OBSERVING</span></div>
- </section>
-</header>
-<section class="overview-wrap" aria-label="Market study overview">
- <div class="overview-box">
-  <h2 class="overview-title">Market study overview</h2>
-  <p class="overview-sub">Quick view of the current festival-bias classification. Click any festival card to inspect its event window.</p>
-  <div class="overview-grid">
-   <div class="overview-panel">
-    <div class="overview-panel-head">FESTIVAL BIAS DISTRIBUTION <span>Count by classification</span></div>
-    <div class="bias-row"><span class="bias-label">Bearish</span><div class="bias-track"><div class="bias-fill" style="width:100%;background:#ff6b8b"></div></div><span class="bias-value">11</span></div>
-    <div class="bias-row"><span class="bias-label">Bullish</span><div class="bias-track"><div class="bias-fill" style="width:54.55%;background:#39d69b"></div></div><span class="bias-value">6</span></div>
-    <div class="bias-row"><span class="bias-label">Observing</span><div class="bias-track"><div class="bias-fill" style="width:27.27%;background:#f5bd62"></div></div><span class="bias-value">3</span></div>
-   </div>
-   <div class="overview-panel">
-    <div class="overview-panel-head">STUDY COVERAGE <span>Available calendar years</span></div>
-    <div class="coverage-row"><span class="coverage-year">2023</span><div class="coverage-track"><div class="coverage-fill" style="width:70%"></div></div><span class="coverage-value">14/20</span></div>
-    <div class="coverage-row"><span class="coverage-year">2024</span><div class="coverage-track"><div class="coverage-fill" style="width:90%"></div></div><span class="coverage-value">18/20</span></div>
-    <div class="coverage-row"><span class="coverage-year">2025</span><div class="coverage-track"><div class="coverage-fill" style="width:90%"></div></div><span class="coverage-value">18/20</span></div>
-    <div class="coverage-row"><span class="coverage-year">2026</span><div class="coverage-track"><div class="coverage-fill" style="width:55%"></div></div><span class="coverage-value">11/20</span></div>
-   </div>
-  </div>
-  <p class="overview-note">Classification and festival dates reproduce the reference study's summary. The chart panel is a dashboard visualization; it does not imply measured NIFTY returns.</p>
- </div>
-</section>
-
-<main>
- <div class="filters">
-  <button class="active" data-filter="ALL">ALL</button>
-  <button data-filter="BEARISH">BEARISH</button>
-  <button data-filter="BULLISH">BULLISH</button>
-  <button data-filter="OBSERVING">OBSERVING</button>
- </div>
- <div class="nav" id="nav"></div>
- <section class="grid" id="cards"></section>
-</main>
-
-<section style="max-width:1100px;margin:10px auto 35px;padding:0 22px">
- <div style="border:1px solid #243044;background:#111925;border-radius:13px;padding:20px">
-  <div class="eyebrow">VISUAL ANALYSIS</div><h2>Festival Effect Charts</h2>
-  <p class="subtitle">Interactive view of the directional labels in this manual study. These counts describe the sample list, not measured market returns.</p>
-  <div style="height:300px;position:relative"><canvas id="festivalChart"></canvas></div>
-  <div style="height:260px;max-width:520px;margin:20px auto 0;position:relative"><canvas id="festivalPie"></canvas></div>
- </div>
-</section>
-<footer>
- EDUCATIONAL STUDY ONLY. Sample size: 3–4 years per festival — small sample,
- patterns can and do fail (see Dussehra 2024). Festival dates follow the
- lunar calendar and often coincide with expiry weeks, budget season and
- FII flow cycles, which may explain part of the move.
- This is not investment advice and not a trading signal. Do your own research.
- <br>ABHISHEK KAMDI
-</footer>
-<div class="modal" id="modal">
- <div class="dialog">
-  <button class="close" onclick="closeModal()">✕</button>
-  <div id="detail"></div>
- </div>
-</div>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek Kamdi | Festival Effect Research Terminal</title>
+<meta name="theme-color" content="#080d18">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2a;--panel2:#0c1422;--line:#223149;--muted:#8fa0b8;--text:#edf3ff;--gold:#d7b56d;--green:#35d6a0;--red:#ff6478;--yellow:#f2c46d;--blue:#7caeff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1b2a46 0,transparent 38%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.shell{max-width:1280px;margin:auto;padding:0 26px}
+.topbar{height:68px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:1.5px}.brandmark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#e5c987,#8d6b35);display:grid;place-items:center;color:#111;font-weight:950}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}.topright{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:11px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 12px var(--green)}
+.hero{padding:46px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:25px}.eyebrow{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:3px}.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-2.5px;margin:10px 0 8px;line-height:1}.hero p{color:var(--muted);margin:0;line-height:1.7}.hero-side{text-align:right;color:var(--muted);font-size:11px;line-height:1.8}.hero-side strong{display:block;color:var(--gold);font-size:19px;letter-spacing:1px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:8px 0 24px}.kpi{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:15px;padding:18px;position:relative;overflow:hidden}.kpi:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;right:-25px;top:-35px;background:#ffffff08}.kpi label{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:800}.kpi strong{display:block;font-size:30px;margin:8px 0 4px;letter-spacing:-1px}.kpi small{font-size:10px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+.section{margin:22px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:13px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.3px}.section-head p{color:var(--muted);font-size:11px;margin:5px 0 0}.panel{background:linear-gradient(150deg,#111d30,#0d1625);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}
+.overview{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.bias-line{display:grid;grid-template-columns:90px 1fr 28px;gap:10px;align-items:center;margin:22px 0}.bias-line label{color:var(--muted);font-size:11px}.track{height:10px;background:#26364d;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}.bias-line b{font-size:11px;text-align:right}.year-line{display:grid;grid-template-columns:45px 1fr 45px;gap:10px;align-items:center;margin:18px 0}.year-line span{font-size:11px;color:var(--muted)}.year-line b{font-size:11px;text-align:right}.chartbox{height:210px;position:relative}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:15px}.field,select{background:#0b1422;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;font-size:11px;outline:none}.field{min-width:190px;flex:1}.btn{background:#17243a;color:var(--text);border:1px solid #30435f;padding:10px 14px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}.btn:hover,.btn.active{border-color:var(--gold);background:#26334a}.btn.primary{background:linear-gradient(120deg,#d8bd80,#a98443);color:#111;border:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.festival{background:linear-gradient(145deg,#121e30,#0d1625);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.18s;min-width:0}.festival:hover{transform:translateY(-3px);border-color:#7d6c4b;box-shadow:0 12px 28px #0004}.f-top{display:flex;justify-content:space-between;align-items:center}.emoji{font-size:25px}.month{font-size:9px;letter-spacing:1.7px;color:var(--muted)}.festival h3{font-size:15px;margin:13px 0 5px}.festival p{font-size:11px;color:var(--muted);margin:0;min-height:30px;line-height:1.5}.pill{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:900;letter-spacing:1px;margin-top:12px;padding:5px 8px;border-radius:30px;background:#ffffff08}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.pill.bearish{color:var(--red);background:#ff647812}.pill.bullish{color:var(--green);background:#35d6a012}.pill.observing{color:var(--yellow);background:#f2c46d12}.datechips{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}.datechip{font-size:9px;color:#b9c7da;background:#ffffff09;padding:5px 7px;border-radius:5px}
+.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}.foot{padding:28px 0 42px;border-top:1px solid #ffffff12;color:var(--muted);font-size:10px;line-height:1.8;margin-top:28px}.foot strong{color:var(--gold);letter-spacing:1.5px}
+.modal{display:none;position:fixed;inset:0;background:#030711d9;z-index:20;padding:18px;align-items:center;justify-content:center;backdrop-filter:blur(8px)}.modal.show{display:flex}.dialog{width:min(850px,100%);max-height:92vh;overflow:auto;background:#101b2c;border:1px solid #40516c;border-radius:18px;padding:23px;box-shadow:0 24px 80px #0009}.dialog-head{display:flex;justify-content:space-between;gap:15px}.dialog h2{font-size:25px;margin:8px 0}.close{border:1px solid var(--line);background:#17243a;color:white;border-radius:8px;padding:7px 11px;cursor:pointer;height:34px}.detail-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:13px;margin-top:16px}.detail-panel{background:#0a1423;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.detail-panel h4{font-size:10px;letter-spacing:1px;margin:0 0 12px;color:var(--muted)}.detail-chart{height:220px;position:relative}.detail-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:13px}.years{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.yearchip{background:#ffffff0b;padding:8px 10px;border-radius:7px;font-size:10px;color:#cbd6e6}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.hero-side{text-align:left}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:0 15px}.topright{display:none}.grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.hero{padding-top:32px}.kpi{padding:14px}.kpi strong{font-size:25px}.section-head{align-items:start;flex-direction:column}}
+</style></head><body>
+<div class="shell">
+<nav class="topbar"><div class="brand"><div class="brandmark">AK</div><div>ABHISHEK KAMDI<small>MARKET RESEARCH TERMINAL</small></div></div><div class="topright"><span><i class="live-dot"></i> RESEARCH MODE</span><span>·</span><span>FESTIVAL EFFECT / V2</span></div></nav>
+<header class="hero"><div><div class="eyebrow">INDIAN MARKET SEASONALITY · EVENT STUDIES</div><h1>Festival Effect<span class="gold">.</span></h1><p>NIFTY 50 × Indian Festivals<br>Historical event windows, directional observations & research tools.</p></div><div class="hero-side"><strong>RESEARCH / 2023—2026</strong>Independent market study<br>Not a live trading signal</div></header>
+<section class="kpis" id="kpis"></section>
+<section class="section"><div class="section-head"><div><h2>Market study overview</h2><p>Directional classification and available sample coverage.</p></div></div><div class="overview">
+<div class="panel"><div class="eyebrow">FESTIVAL BIAS DISTRIBUTION</div><div id="biasBars"></div></div>
+<div class="panel"><div class="eyebrow">STUDY COVERAGE</div><div id="coverageBars"></div></div>
+</div></section>
+<section class="section"><div class="section-head"><div><h2>Festival research library</h2><p>Filter events, compare classifications and open the event-window study.</p></div><button class="btn" id="csvBtn">↓ Export CSV</button></div>
+<div class="toolbar"><input class="field" id="search" placeholder="Search festival name…"><select id="biasFilter"><option value="ALL">All classifications</option><option>BEARISH</option><option>BULLISH</option><option>OBSERVING</option></select><select id="yearFilter"><option value="ALL">All years</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option></select><select id="monthFilter"><option value="ALL">All months</option><option>JAN</option><option>FEB–MAR</option><option>MAR</option><option>MAR–APR</option><option>APR–MAY</option><option>MAY</option><option>JUN</option><option>JUN–JUL</option><option>AUG</option><option>AUG–SEP</option><option>SEP</option><option>SEP–OCT</option><option>OCT</option><option>OCT–NOV</option></select><button class="btn" id="resetBtn">Reset</button></div>
+<div class="grid" id="festivalGrid"></div></section>
+<section class="section"><div class="section-head"><div><h2>Setup scanner</h2><p>Quick shortlist based on the manually assigned study bias, not predictive probabilities.</p></div></div><div class="panel" id="scanner"></div></section>
+<footer class="foot"><strong>ABHISHEK KAMDI · FESTIVAL EFFECT RESEARCH</strong><br>Educational research only. Festival labels are manual observations from a small sample; they are not statistically validated trading signals. The event-window charts shown in festival details are illustrative until actual NIFTY historical OHLC data is connected. No investment advice.</footer>
+</div>
+<div class="modal" id="modal"><div class="dialog"><div id="detail"></div></div></div>
 <script>
 const festivals = [
 {e:"🪁",m:"JAN",n:"Makar Sankranti",d:"Pongal week weakness",s:"BEARISH",y:["2023 Jan 14–15","2025 Jan 14","2026 Jan 14"]},
@@ -200,134 +56,41 @@ const festivals = [
 {e:"🪔",m:"OCT–NOV",n:"Diwali & After",d:"Post-Diwali rally — the big one",s:"BULLISH",y:["2023 Nov 12","2024 Oct 31–Nov 1","2024 rally Post-Diwali","2025 Oct 20–21"]},
 {e:"🌅",m:"OCT–NOV",n:"Chhath Puja",d:"Two years in — observing",s:"OBSERVING",y:["2024 Nov 7","2025 Oct 27–28"]}
 ];
-let filter="ALL";
-const cards=document.getElementById("cards");
-const nav=document.getElementById("nav");
-
+const colors={BEARISH:"#ff6478",BULLISH:"#35d6a0",OBSERVING:"#f2c46d"};
+const counts=festivals.reduce((o,f)=>(o[f.s]=(o[f.s]||0)+1,o),{});
+document.getElementById("kpis").innerHTML=[
+["FESTIVALS TRACKED",festivals.length,"gold","Manual event library"],
+["BEARISH BIAS",counts.BEARISH||0,"red","Directional labels"],
+["BULLISH BIAS",counts.BULLISH||0,"green","Directional labels"],
+["OBSERVING",counts.OBSERVING||0,"blue","Needs more evidence"]
+].map(x=>'<div class="kpi"><label>'+x[0]+'</label><strong class="'+x[2]+'">'+x[1]+'</strong><small>'+x[3]+'</small></div>').join("");
+const total=festivals.length;
+document.getElementById("biasBars").innerHTML=["BEARISH","BULLISH","OBSERVING"].map(k=>'<div class="bias-line"><label>'+k+'</label><div class="track"><div class="fill" style="width:'+((counts[k]||0)/total*100)+'%;background:'+colors[k]+'"></div></div><b>'+ (counts[k]||0) +'</b></div>').join("");
+const years=["2023","2024","2025","2026"];
+document.getElementById("coverageBars").innerHTML=years.map(y=>{const n=festivals.filter(f=>f.y.some(d=>d.startsWith(y))).length;return '<div class="year-line"><span>'+y+'</span><div class="track"><div class="fill" style="width:'+(n/total*100)+'%;background:var(--blue)"></div></div><b>'+n+'/'+total+'</b></div>'}).join("");
+const grid=document.getElementById("festivalGrid");
 function render(){
- cards.innerHTML="";
- festivals.forEach((f,i)=>{
-  if(filter!=="ALL"&&filter!==f.s)return;
-  const el=document.createElement("article");
-  el.className="card";
-  el.innerHTML=`
-   <div class="cardtop"><span class="emoji">${f.e}</span>
-   <span class="month">${f.m}</span></div>
-   <h2>${f.n}</h2><p class="desc">${f.d}</p>
-   <span class="tag ${f.s.toLowerCase()}">${f.s}</span>
-   <div class="dates">${f.y.map(x=>`<span class="date">${x}</span>`).join("")}</div>`;
-  el.onclick=()=>openModal(i);
-  cards.appendChild(el);
- });
- document.querySelectorAll("[data-filter]").forEach(b=>
-  b.classList.toggle("active",b.dataset.filter===filter));
+ const q=document.getElementById("search").value.toLowerCase(),bias=document.getElementById("biasFilter").value,year=document.getElementById("yearFilter").value,month=document.getElementById("monthFilter").value;
+ const rows=festivals.map((f,i)=>({...f,i})).filter(f=>(!q||f.n.toLowerCase().includes(q))&&(bias==="ALL"||f.s===bias)&&(year==="ALL"||f.y.some(d=>d.startsWith(year)))&&(month==="ALL"||f.m===month));
+ grid.innerHTML=rows.length?rows.map(f=>'<article class="festival" data-index="'+f.i+'"><div class="f-top"><span class="emoji">'+f.e+'</span><span class="month">'+f.m+'</span></div><h3>'+f.n+'</h3><p>'+f.d+'</p><span class="pill '+f.s.toLowerCase()+'">'+f.s+'</span><div class="datechips">'+f.y.slice(0,3).map(d=>'<span class="datechip">'+d+'</span>').join("")+'</div></article>').join(""):'<div class="empty">No festivals match these filters.</div>';
+ grid.querySelectorAll(".festival").forEach(el=>el.addEventListener("click",()=>openModal(Number(el.dataset.index))));
 }
-let eventLineChart = null;
-let eventBarChart = null;
+["search","biasFilter","yearFilter","monthFilter"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
+document.getElementById("resetBtn").onclick=()=>{["search","biasFilter","yearFilter","monthFilter"].forEach((id,i)=>document.getElementById(id).value=i===0?"":"ALL");render()};
+document.getElementById("csvBtn").onclick=()=>{const rows=[["Festival","Month","Bias","Observation","Dates"],...festivals.map(f=>[f.n,f.m,f.s,f.d,f.y.join(" | ")])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");const blob=new Blob([csv],{type:"text/csv"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="abhishek-festival-effect.csv";a.click();URL.revokeObjectURL(url)};
+document.getElementById("scanner").innerHTML='<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><div><b style="color:var(--red)">Bearish watchlist: '+festivals.filter(f=>f.s==="BEARISH").length+'</b><span style="color:var(--muted)"> · </span><b style="color:var(--green)">Bullish watchlist: '+festivals.filter(f=>f.s==="BULLISH").length+'</b><p style="font-size:10px;color:var(--muted);margin:7px 0 0">This scanner sorts the existing manual labels only. It does not forecast future market direction.</p></div><div style="display:flex;gap:8px"><button class="btn" onclick="document.getElementById(\'biasFilter\').value=\'BEARISH\';render()">Bearish events</button><button class="btn" onclick="document.getElementById(\'biasFilter\').value=\'BULLISH\';render()">Bullish events</button></div></div>';
+let detailCharts=[];
 function openModal(i){
- const f=festivals[i];
- document.getElementById("detail").innerHTML=`
- <div class="month">${f.m} · ${f.s}</div>
- <div class="emoji" style="margin-top:10px">${f.e}</div>
- <h2>${f.n}</h2>
- <p class="desc">${f.d}</p>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:18px">
- ${f.y.map(x=>{const p=x.split(" ");return `<div class="study-panel" style="padding:12px"><strong style="color:#e9bd58">${p[0]}</strong><div style="font-size:12px;color:#c4cfdf;margin-top:5px">${p.slice(1).join(" ")}</div></div>`}).join("")}
- </div>
- <div class="study-grid">
-  <div class="study-panel">
-   <div class="study-head"><strong>EVENT-WINDOW STUDY</strong><span>Illustrative index · not actual price data</span></div>
-   <div class="study-canvas"><canvas id="eventLineChart"></canvas></div>
-  </div>
-  <div class="study-panel">
-   <div class="study-head"><strong>WINDOW COMPARISON</strong><span>Illustrative values</span></div>
-   <div class="study-canvas"><canvas id="eventBarChart"></canvas></div>
-  </div>
- </div>
- <p class="study-note">Illustrative visualization only. These curves are not historical NIFTY prices or returns. For a verified backtest, import actual NIFTY daily OHLC/close data and calculate returns over consistent windows (for example, −5 to +5 trading sessions).</p>`;
- document.getElementById("modal").classList.add("show");
- if(eventLineChart) eventLineChart.destroy();
- if(eventBarChart) eventBarChart.destroy();
- const bullish = f.s==="BULLISH";
- const bearish = f.s==="BEARISH";
- const eventColor = bullish ? "#39d69b" : bearish ? "#ff626c" : "#e9bd58";
- const eventFill = bullish ? "rgba(57,214,155,0.14)" : bearish ? "rgba(255,98,108,0.14)" : "rgba(233,189,88,0.14)";
- const base = [100,100.4,100.9,100.5,101.3,101.6,101.0,101.8,101.5,102.1,101.9];
- const lineData = base.map((v,j)=>Number((100+(v-100)*(bullish?1:bearish?-1:0.65)+(i%4)*0.05).toFixed(2)));
- const years = f.y.map(x=>x.slice(0,4));
- const barData = years.map((_,j)=>Number((0.7+((i*3+j*5)%9)*0.28).toFixed(2)));
- eventLineChart = new Chart(document.getElementById("eventLineChart"),{
-  type:"line",
-  data:{labels:["−5","−4","−3","−2","−1","Festival","+1","+2","+3","+4","+5"],datasets:[{data:lineData,borderColor:eventColor,backgroundColor:eventFill,fill:true,tension:0.25,pointRadius:2,pointBackgroundColor:eventColor}]},
-  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#aab7c8",maxRotation:0},grid:{color:"#26364b"}},y:{ticks:{color:"#aab7c8"},grid:{color:"#26364b"}}}}
- });
- eventBarChart = new Chart(document.getElementById("eventBarChart"),{
-  type:"bar",
-  data:{labels:years,datasets:[{data:barData,backgroundColor:eventColor,borderRadius:5}]},
-  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#aab7c8"},grid:{display:false}},y:{beginAtZero:true,ticks:{color:"#aab7c8"},grid:{color:"#26364b"}}}}
- });
+ const f=festivals[i],bull=f.s==="BULLISH",bear=f.s==="BEARISH",c=colors[f.s],fill=bull?"rgba(53,214,160,.13)":bear?"rgba(255,100,120,.13)":"rgba(242,196,109,.13)";
+ document.getElementById("detail").innerHTML='<div class="dialog-head"><div><div class="eyebrow">EVENT STUDY / '+f.m+'</div><h2>'+f.e+' '+f.n+'</h2><span class="pill '+f.s.toLowerCase()+'">'+f.s+'</span><p style="color:var(--muted);font-size:12px">'+f.d+'</p></div><button class="close" id="closeModal">✕</button></div><div class="years">'+f.y.map(y=>'<span class="yearchip">'+y+'</span>').join("")+'</div><div class="detail-grid"><div class="detail-panel"><h4>EVENT-WINDOW STUDY · ILLUSTRATIVE</h4><div class="detail-chart"><canvas id="eventLine"></canvas></div></div><div class="detail-panel"><h4>YEAR-WISE COMPARISON · ILLUSTRATIVE</h4><div class="detail-chart"><canvas id="eventBars"></canvas></div></div></div><p class="detail-note">Illustrative normalized values only — not actual NIFTY prices or returns. Upload NIFTY daily OHLC/Close data to calculate verified pre-event and post-event performance.</p>';
+ document.getElementById("modal").classList.add("show");document.getElementById("closeModal").onclick=closeModal;
+ detailCharts.forEach(c=>c.destroy());detailCharts=[];
+ const vals=[100,100.3,100.8,100.4,101.1,101.5,101.0,101.7,101.4,102.1,101.9].map((v,j)=>Number((100+(v-100)*(bull?1:bear?-1:.6)+(i%3)*.06).toFixed(2)));
+ detailCharts.push(new Chart(document.getElementById("eventLine"),{type:"line",data:{labels:["-5","-4","-3","-2","-1","Event","+1","+2","+3","+4","+5"],datasets:[{data:vals,borderColor:c,backgroundColor:fill,fill:true,tension:.3,pointRadius:2,pointBackgroundColor:c}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#91a2bb"},grid:{color:"#23334b"}},y:{ticks:{color:"#91a2bb"},grid:{color:"#23334b"}}}}}));
+ detailCharts.push(new Chart(document.getElementById("eventBars"),{type:"bar",data:{labels:f.y.map(y=>y.slice(0,4)),datasets:[{data:f.y.map((_,j)=>Number((.6+((i*2+j*3)%8)*.25).toFixed(2))),backgroundColor:c,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:"#91a2bb"},grid:{display:false}},y:{ticks:{color:"#91a2bb"},grid:{color:"#23334b"}}}}}));
 }
 function closeModal(){document.getElementById("modal").classList.remove("show")}
-document.querySelectorAll("[data-filter]").forEach(b=>{
- b.onclick=()=>{filter=b.dataset.filter;render()};
-});
-festivals.forEach((f,i)=>{
- const b=document.createElement("button");
- b.textContent=f.e+f.n;
- b.onclick=()=>document.getElementById("card-"+i)?.scrollIntoView({behavior:"smooth"});
- nav.appendChild(b);
-});
-document.getElementById("modal").onclick=e=>{
- if(e.target.id==="modal")closeModal();
-};
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
-});
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 render();
-
-// These charts summarize the manual festival labels above, not NIFTY returns.
-const counts = festivals.reduce((a, f) => {
-  a[f.s] = (a[f.s] || 0) + 1;
-  return a;
-}, {});
-const chartColors = { BEARISH: "#ff626c", BULLISH: "#39d69b", OBSERVING: "#e9bd58" };
-
-new Chart(document.getElementById("festivalChart"), {
-  type: "bar",
-  data: {
-    labels: festivals.map(f => f.n),
-    datasets: [{
-      label: "Listed festival dates",
-      data: festivals.map(f => f.y.length),
-      backgroundColor: festivals.map(f => chartColors[f.s]),
-      borderRadius: 5
-    }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { labels: { color: "#edf2fa" } } },
-    scales: {
-      x: { ticks: { color: "#aab7c8", maxRotation: 55, minRotation: 35 }, grid: { color: "#243044" } },
-      y: { beginAtZero: true, ticks: { precision: 0, color: "#aab7c8" }, grid: { color: "#243044" } }
-    }
-  }
-});
-
-new Chart(document.getElementById("festivalPie"), {
-  type: "doughnut",
-  data: {
-    labels: Object.keys(counts),
-    datasets: [{
-      data: Object.values(counts),
-      backgroundColor: Object.keys(counts).map(k => chartColors[k]),
-      borderColor: "#111925", borderWidth: 3
-    }]
-  },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { position: "bottom", labels: { color: "#edf2fa", padding: 18 } } }
-  }
-});
-</script>
-</body>
-</html>
+</script></body></html>
