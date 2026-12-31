@@ -172,6 +172,33 @@ body.light .study-head strong{color:#172235}
 body.light .coverage-year,body.light .coverage-value,body.light .bias-label,body.light .bias-value{color:#526176}
 body.light h1{background:linear-gradient(100deg,#172235 15%,#9a6b25 70%,#c18c3c);-webkit-background-clip:text;background-clip:text;color:transparent}
 
+
+/* Simplified festival detail popup */
+.dialog{max-width:520px;padding:25px}
+.detail-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--gold,#e7bd68);margin:3px 0 20px}
+.detail-hero{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid rgba(231,189,104,.2);border-radius:15px;background:rgba(231,189,104,.055)}
+.detail-emoji{font-size:38px;flex:0 0 auto}
+.detail-hero h2{font-size:24px;margin:0 0 5px}
+.detail-hero .desc{margin:0}
+.detail-status{display:flex;align-items:center;gap:8px;margin:16px 0 25px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.045);font-size:11px;font-weight:900;letter-spacing:1px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.status-caption{margin-left:auto;font-size:10px;letter-spacing:0;font-weight:500;color:var(--muted)}
+.detail-section-title{font-size:10px;letter-spacing:1.5px;font-weight:900;color:var(--muted);margin-bottom:12px}
+.date-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.timeline-item{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid rgba(129,151,181,.16);background:rgba(7,14,25,.5);border-radius:11px}
+.timeline-year{font-size:17px;font-weight:900;color:var(--gold2,#f6d995);min-width:43px}
+.timeline-date{font-size:12px;line-height:1.5;color:var(--text)}
+.research-note{margin-top:19px;padding:15px;border-radius:12px;border:1px solid rgba(231,189,104,.2);background:rgba(231,189,104,.06)}
+.research-note strong{font-size:11px;color:var(--gold2,#f6d995);letter-spacing:.8px}
+.research-note p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+.detail-done{width:100%;margin-top:18px;border-radius:10px;background:linear-gradient(110deg,#b98236,#e8c77e);border:0;color:#172033;padding:12px;font-weight:900}
+body.light .timeline-item{background:#f5f7fb;border-color:#e0e6ef}
+body.light .timeline-date{color:#26364d}
+body.light .research-note{background:#fff8e9;border-color:#ead8b5}
+body.light .research-note p{color:#58677b}
+body.light .detail-status{background:#eef2f7}
+@media(max-width:480px){.dialog{padding:18px}.detail-hero{padding:14px}.detail-hero h2{font-size:20px}.date-timeline{grid-template-columns:1fr}.timeline-item{padding:11px}.status-caption{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -303,24 +330,18 @@ let eventBarChart = null;
 function openModal(i){
  const f=festivals[i];
  document.getElementById("detail").innerHTML=`
- <div class="month">${f.m} · ${f.s}</div>
- <div class="emoji" style="margin-top:10px">${f.e}</div>
- <h2>${f.n}</h2>
- <p class="desc">${f.d}</p>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;margin-top:18px">
- ${f.y.map(x=>{const p=x.split(" ");return `<div class="study-panel" style="padding:12px"><strong style="color:#e9bd58">${p[0]}</strong><div style="font-size:12px;color:#c4cfdf;margin-top:5px">${p.slice(1).join(" ")}</div></div>`}).join("")}
+ <div class="detail-kicker">FESTIVAL RESEARCH · ${f.m}</div>
+ <div class="detail-hero">
+  <div class="detail-emoji">${f.e}</div>
+  <div><h2>${f.n}</h2><p class="desc">${f.d}</p></div>
  </div>
- <div class="study-grid">
-  <div class="study-panel">
-   <div class="study-head"><strong>EVENT-WINDOW STUDY</strong><span>Illustrative index · not actual price data</span></div>
-   <div class="study-canvas"><canvas id="eventLineChart"></canvas></div>
-  </div>
-  <div class="study-panel">
-   <div class="study-head"><strong>WINDOW COMPARISON</strong><span>Illustrative values</span></div>
-   <div class="study-canvas"><canvas id="eventBarChart"></canvas></div>
-  </div>
+ <div class="detail-status ${f.s.toLowerCase()}"><span class="status-dot"></span>${f.s} BIAS <span class="status-caption">Manual study classification</span></div>
+ <div class="detail-section-title">YEAR-WISE FESTIVAL DATES</div>
+ <div class="date-timeline">
+ ${f.y.map(x=>{const p=x.split(" ");return `<div class="timeline-item"><span class="timeline-year">${p[0]}</span><span class="timeline-date">${p.slice(1).join(" ")}</span></div>`}).join("")}
  </div>
- <p class="study-note">Illustrative visualization only. These curves are not historical NIFTY prices or returns. For a verified backtest, import actual NIFTY daily OHLC/close data and calculate returns over consistent windows (for example, −5 to +5 trading sessions).</p>`;
+ <div class="research-note"><strong>How to read this</strong><p>This is a manual historical observation, not a confirmed market pattern or a live trading signal. Check actual NIFTY price movement around each event before drawing conclusions.</p></div>
+ <button class="detail-done" onclick="closeModal()">Close details</button>`;
  document.getElementById("modal").classList.add("show");
  if(eventLineChart) eventLineChart.destroy();
  if(eventBarChart) eventBarChart.destroy();
