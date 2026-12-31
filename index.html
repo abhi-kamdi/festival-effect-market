@@ -307,6 +307,16 @@ let filter="ALL";
 const cards=document.getElementById("cards");
 const nav=document.getElementById("nav");
 
+const monthNumber = {Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
+function formatFestivalDate(value){
+ const match=value.match(/^(\\d{4})\\s+([A-Za-z]{3})\\s+(\\d{1,2})(?:–([A-Za-z]{3})?\\s*(\\d{1,2}))?(.*)$/);
+ if(!match)return value;
+ const [,year,startMonth,startDay,endMonth,endDay,suffix]=match;
+ const fmt=(month,day)=>`${String(day).padStart(2,"0")}-${monthNumber[month]||"??"}-${year}`;
+ const first=fmt(startMonth,startDay);
+ if(!endDay)return first+suffix;
+ return first+" – "+fmt(endMonth||startMonth,endDay)+suffix;
+}
 function render(){
  cards.innerHTML="";
  festivals.forEach((f,i)=>{
@@ -319,7 +329,7 @@ function render(){
    <span class="month">${f.m}</span></div>
    <h2>${f.n}</h2><p class="desc">${f.d}</p>
    <span class="tag ${f.s.toLowerCase()}">${f.s}</span>
-   <div class="dates">${f.y.map(x=>`<span class="date">${x}</span>`).join("")}</div>`;
+   <div class="dates">${f.y.map(x=>`<span class="date">${formatFestivalDate(x)}</span>`).join("")}</div>`;
   cards.appendChild(el);
  });
  nav.innerHTML="";
