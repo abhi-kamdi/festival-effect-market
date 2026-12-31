@@ -131,9 +131,9 @@ button:hover,button.active{background:rgba(231,189,104,.14);border-color:rgba(23
 .nav{gap:8px;margin-bottom:22px}
 .nav button{border-radius:999px;background:rgba(17,27,43,.75);font-size:10px}
 .grid{gap:16px}
-.card{border-radius:17px;padding:21px;position:relative;overflow:hidden}
+.card{border-radius:17px;padding:21px;position:relative;overflow:hidden;cursor:default}
 .card:after{content:"";position:absolute;width:130px;height:130px;right:-70px;top:-70px;border-radius:50%;background:rgba(231,189,104,.055);pointer-events:none}
-.card:hover{border-color:rgba(231,189,104,.55);transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,0,0,.24)}
+.card:hover{border-color:rgba(129,151,181,.28);transform:none;box-shadow:0 12px 32px rgba(0,0,0,.15)}
 .emoji{font-size:30px}
 .month{font-size:10px;letter-spacing:1.8px;color:var(--gold)}
 h2{letter-spacing:-.35px}
@@ -313,13 +313,13 @@ function render(){
   if(filter!=="ALL"&&filter!==f.s)return;
   const el=document.createElement("article");
   el.className="card";
+  el.id="festival-"+i;
   el.innerHTML=`
    <div class="cardtop"><span class="emoji">${f.e}</span>
    <span class="month">${f.m}</span></div>
    <h2>${f.n}</h2><p class="desc">${f.d}</p>
    <span class="tag ${f.s.toLowerCase()}">${f.s}</span>
    <div class="dates">${f.y.map(x=>`<span class="date">${x}</span>`).join("")}</div>`;
-  el.onclick=()=>openModal(i);
   cards.appendChild(el);
  });
  document.querySelectorAll("[data-filter]").forEach(b=>
@@ -371,7 +371,7 @@ document.querySelectorAll("[data-filter]").forEach(b=>{
 festivals.forEach((f,i)=>{
  const b=document.createElement("button");
  b.textContent=f.e+f.n;
- b.onclick=()=>document.getElementById("card-"+i)?.scrollIntoView({behavior:"smooth"});
+ b.onclick=()=>document.getElementById("festival-"+i)?.scrollIntoView({behavior:"smooth",block:"center"});
  nav.appendChild(b);
 });
 document.getElementById("modal").onclick=e=>{
