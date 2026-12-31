@@ -106,11 +106,77 @@ footer{max-width:1100px;margin:auto;padding:25px 22px 45px;
  .grid{grid-template-columns:1fr}
  main{padding-left:15px;padding-right:15px}
 }
+
+/* Premium Navy + Gold visual refresh */
+:root{--bg:#080d17;--panel:#111b2b;--line:#26364d;--muted:#9aa9bd;--text:#f3f6fc;--gold:#e7bd68;--gold2:#f6d995;--surface:#0d1625}
+body{background:radial-gradient(ellipse at 50% -15%,rgba(202,157,76,.16),transparent 42%),var(--bg);color:var(--text)}
+header{max-width:1180px;padding:34px 24px 30px;position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2.4px}
+.brand-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(231,189,104,.38);background:rgba(231,189,104,.09);color:var(--gold2);border-radius:999px;padding:8px 12px;font-size:10px;letter-spacing:1.4px;font-weight:900}
+.brand-mark{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:linear-gradient(145deg,#f6d995,#b77c2d);color:#172033;font-size:12px;font-weight:950}
+.theme-toggle{border-color:rgba(231,189,104,.4);color:var(--gold2);background:rgba(17,27,43,.8)}
+h1{font-size:clamp(36px,7vw,66px);letter-spacing:-2.8px;line-height:1.02;margin:0 0 12px;background:linear-gradient(100deg,#fff 15%,#f2d38e 62%,#c99543);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{font-size:14px;line-height:1.7;color:var(--muted)}
+.stats{gap:14px;margin-top:32px}
+.stat,.card,.overview-box{background:linear-gradient(145deg,rgba(20,32,50,.98),rgba(13,22,36,.98));border:1px solid rgba(129,151,181,.18);box-shadow:0 12px 32px rgba(0,0,0,.15)}
+.stat{padding:20px;border-radius:15px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#f6d995,#a9752d)}
+.stat strong{font-size:30px;letter-spacing:-1px}
+.stat span{font-size:10px;letter-spacing:1.3px}
+main{max-width:1180px;padding:12px 24px 58px}
+.filters{margin:14px 0 16px}
+button{border-radius:999px;padding:10px 16px;transition:all .2s}
+button:hover,button.active{background:rgba(231,189,104,.14);border-color:rgba(231,189,104,.65);color:var(--gold2);transform:translateY(-1px)}
+.nav{gap:8px;margin-bottom:22px}
+.nav button{border-radius:999px;background:rgba(17,27,43,.75);font-size:10px}
+.grid{gap:16px}
+.card{border-radius:17px;padding:21px;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:130px;height:130px;right:-70px;top:-70px;border-radius:50%;background:rgba(231,189,104,.055);pointer-events:none}
+.card:hover{border-color:rgba(231,189,104,.55);transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,0,0,.24)}
+.emoji{font-size:30px}
+.month{font-size:10px;letter-spacing:1.8px;color:var(--gold)}
+h2{letter-spacing:-.35px}
+.desc{line-height:1.6}
+.tag{display:inline-flex;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.045);letter-spacing:1.2px}
+.dates{border-color:rgba(129,151,181,.18);gap:8px}
+.date{background:rgba(129,151,181,.11);border:1px solid rgba(129,151,181,.1);border-radius:7px;padding:7px 9px}
+.overview-wrap{max-width:1180px;margin:6px auto 28px;padding:0 24px}
+.overview-box{border-radius:18px;padding:24px}
+.overview-title{font-size:20px}
+.overview-panel,.study-panel{background:rgba(7,14,25,.58);border-color:rgba(129,151,181,.17);border-radius:15px}
+.overview-panel-head{color:var(--gold2);letter-spacing:.8px}
+.bias-track{background:rgba(129,151,181,.14)}
+.coverage-fill{background:linear-gradient(90deg,#a87935,#f2d18c)}
+section[style*="max-width:1100px"]>div{background:linear-gradient(145deg,#141f31,#0e1726)!important;border-color:rgba(129,151,181,.2)!important;border-radius:18px!important;box-shadow:0 15px 35px rgba(0,0,0,.18)}
+footer{max-width:1180px;border-color:rgba(129,151,181,.18);padding:28px 24px 46px}
+.modal{backdrop-filter:blur(8px)}
+.dialog{background:#111c2c;border-color:rgba(231,189,104,.3);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+.close{border-radius:9px}
+@media(max-width:620px){header{padding:25px 16px 22px}.hero-top{align-items:flex-start;flex-direction:column;margin-bottom:24px}.stats{gap:9px}.stat{padding:15px}.stat strong{font-size:25px}main{padding-left:15px;padding-right:15px}.overview-wrap{padding:0 15px}.overview-box{padding:17px}footer{padding-left:16px;padding-right:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+/* Light theme */
+body.light{--bg:#f3f5f9;--panel:#fff;--line:#dce2eb;--muted:#64748b;--text:#172235;--surface:#fff;background:radial-gradient(ellipse at 50% -15%,rgba(205,163,87,.18),transparent 45%),#f3f5f9;color:#172235}
+body.light .stat,body.light .card,body.light .overview-box{background:linear-gradient(145deg,#fff,#f8f9fc);border-color:#dce2eb;box-shadow:0 10px 28px rgba(30,45,70,.07)}
+body.light .overview-panel,body.light .study-panel{background:#f5f7fb;border-color:#e0e6ef}
+body.light .date{background:#eef2f7;border-color:#e1e7ef;color:#40516a}
+body.light button{background:#fff;color:#334155;border-color:#d7dfeb}
+body.light button:hover,body.light button.active{background:#fff6e5;border-color:#c99a4b;color:#805a1e}
+body.light .nav button{background:#fff}
+body.light section[style*="max-width:1100px"]>div{background:#fff!important;border-color:#dce2eb!important}
+body.light .dialog{background:#fff;border-color:#d8bd89}
+body.light .dialog p{color:#526176}
+body.light .overview-note,body.light .study-note{color:#64748b}
+body.light .bias-track,body.light .coverage-track{background:#e5eaf1}
+body.light .study-head strong{color:#172235}
+body.light .coverage-year,body.light .coverage-value,body.light .bias-label,body.light .bias-value{color:#526176}
+body.light h1{background:linear-gradient(100deg,#172235 15%,#9a6b25 70%,#c18c3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+
 </style>
 </head>
 <body>
 <header>
- <div class="eyebrow">ABHISHEK KAMDI · MARKET SEASONALITY STUDY</div>
+ <div class="hero-top"><div class="brand-pill"><span class="brand-mark">A</span> ABHISHEK KAMDI <span>·</span> MARKET SEASONALITY STUDY</div><button class="theme-toggle" id="themeToggle" type="button">☀️ Light</button></div>
  <h1>FESTIVAL EFFECT</h1>
  <div class="subtitle">Nifty × Indian Festivals · Manual Backtest · 2023–2026</div>
  <section class="stats">
@@ -178,6 +244,16 @@ footer{max-width:1100px;margin:auto;padding:25px 22px 45px;
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+// Theme preference is stored locally on this device.
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(mode){
+ document.body.classList.toggle("light", mode==="light");
+ themeToggle.textContent = mode==="light" ? "🌙 Dark" : "☀️ Light";
+ localStorage.setItem("fem-theme",mode);
+}
+applyTheme(localStorage.getItem("fem-theme") || "dark");
+themeToggle.addEventListener("click",()=>applyTheme(document.body.classList.contains("light")?"dark":"light"));
+
 const festivals = [
 {e:"🪁",m:"JAN",n:"Makar Sankranti",d:"Pongal week weakness",s:"BEARISH",y:["2023 Jan 14–15","2025 Jan 14","2026 Jan 14"]},
 {e:"🔱",m:"FEB–MAR",n:"Mahashivratri",d:"Pre-holiday selling pressure",s:"BEARISH",y:["2023 Feb 18","2024 Mar 8","2025 Feb 26","2026 Feb 15"]},
