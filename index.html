@@ -322,6 +322,14 @@ function render(){
    <div class="dates">${f.y.map(x=>`<span class="date">${x}</span>`).join("")}</div>`;
   cards.appendChild(el);
  });
+ nav.innerHTML="";
+ festivals.forEach((f,i)=>{
+  if(filter!=="ALL"&&filter!==f.s)return;
+  const b=document.createElement("button");
+  b.textContent=f.e+f.n;
+  b.onclick=()=>document.getElementById("festival-"+i)?.scrollIntoView({behavior:"smooth",block:"center"});
+  nav.appendChild(b);
+ });
  document.querySelectorAll("[data-filter]").forEach(b=>
   b.classList.toggle("active",b.dataset.filter===filter));
 }
@@ -367,12 +375,6 @@ function openModal(i){
 function closeModal(){document.getElementById("modal").classList.remove("show")}
 document.querySelectorAll("[data-filter]").forEach(b=>{
  b.onclick=()=>{filter=b.dataset.filter;render()};
-});
-festivals.forEach((f,i)=>{
- const b=document.createElement("button");
- b.textContent=f.e+f.n;
- b.onclick=()=>document.getElementById("festival-"+i)?.scrollIntoView({behavior:"smooth",block:"center"});
- nav.appendChild(b);
 });
 document.getElementById("modal").onclick=e=>{
  if(e.target.id==="modal")closeModal();
